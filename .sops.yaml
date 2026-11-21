@@ -1,0 +1,13 @@
+keys:
+  - &users:
+    - &gent age1xx5cgly6t06gs7spdwrz4ef0k8ppjexa36fgmv523vlgauzwd3cqccqess
+  - &hosts:
+    - &weasel age1wakeq0aurndepqnrtem4p2jsrd38whmnu9uf28la77rtgr93uuwqhx69hs
+    - &jetson age1nu0m3pk0crjmg0ldym0jk2j77msj0q86kqyjq2y0kf5qktschsnsqkkt35
+creation_rules:
+  - path_regex: weasel.yaml$
+    key_groups:
+      - age:
+        - *gent
+        - *weasel
+        - *jetson

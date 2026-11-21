@@ -1,0 +1,36 @@
+layout {
+    cwd "/home/jetson/tina"
+    default_tab_template {
+        pane size=1 borderless=true {
+          plugin location="zellij:tab-bar"
+        }
+        children
+        pane size=1 borderless=true {
+            plugin location="zellij:status-bar"
+        }
+    }
+    tab name="btop & pulsemixer" split_direction="horizontal" {
+        pane command="btop" {
+            name "btop"
+        }
+        pane command="pulsemixer" {
+            name "pulsemixer"
+        }
+    }
+    tab name="services" split_direction="horizontal" {
+        pane {
+            name "tina logs"
+            command "journalctl"
+            args "-f" "-o" "cat" "--user-unit=tina.service"
+        }
+        pane {
+            name "llama logs"
+            command "journalctl"
+            args "-f" "-o" "cat" "--user-unit=llama-cpp.service"
+        }
+    }
+
+    tab name="workspace" focus=true {
+        pane
+    }
+}
